@@ -75,7 +75,7 @@ export default function LoginPage() {
         title: "Connection Failed",
         text:
           err.response?.data?.error ||
-          "Could not reach backend API server. Please ensure SPA_BACKEND is running on port 5000.",
+          "Could not reach backend API server. Please ensure SPA_BACKEND is running on port 5001.",
         confirmButtonColor: "#a67c32",
       });
     } finally {

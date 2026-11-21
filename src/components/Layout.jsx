@@ -11,14 +11,17 @@ import {
   MdVerifiedUser,
   MdSpa,
   MdSupportAgent,
+  MdVpnKey,
 } from "react-icons/md";
 import { authService } from "../services/api";
+import ChangePasswordModal from "./ChangePasswordModal";
 import Swal from "sweetalert2";
 
 export default function Layout({ children }) {
   const location = useLocation();
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
   const user = authService.getCurrentUser() || { name: "Spa Manager", role: "superadmin" };
 
   const handleLogout = () => {
@@ -123,6 +126,22 @@ export default function Layout({ children }) {
                 </Link>
               );
             })}
+
+            {/* Change Password in Navigation Menu */}
+            <span className="text-[10px] font-bold tracking-widest text-[#7c7267] uppercase px-3 block pt-4 mb-2">
+              Security
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                setSidebarOpen(false);
+                setIsPasswordModalOpen(true);
+              }}
+              className="w-full flex items-center gap-3.5 px-4 py-3 rounded-xl font-medium text-sm text-[#554d42] hover:bg-white/80 hover:text-[#a67c32] transition-all duration-200 text-left"
+            >
+              <MdVpnKey size={20} className="text-[#a67c32]" />
+              <span>Change Password</span>
+            </button>
           </nav>
 
           {/* Spa Branch Quick Status */}
@@ -187,33 +206,18 @@ export default function Layout({ children }) {
             </h2>
           </div>
 
-          <div className="flex items-center gap-4">
-            <a
-              href={import.meta.env.VITE_WEBSITE_URL || "/"}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-[#a67c32] bg-[#F7F1E7] border border-[#e8dfd1] rounded-xl hover:bg-[#a67c32] hover:text-white transition-all shadow-sm"
-            >
-              <MdSupportAgent size={16} />
-              <span>Live Website</span>
-            </a>
-            <div className="w-10 h-10 rounded-xl bg-[#F7F1E7] border border-[#e8dfd1] flex items-center justify-center text-[#554d42]">
-              <MdNotificationsNone size={20} />
-            </div>
-            <button
-              onClick={handleLogout}
-              className="flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-600 hover:text-white border border-rose-200 rounded-xl transition-all shadow-sm"
-              title="Sign Out"
-            >
-              <MdLogout size={16} />
-              <span>Sign Out</span>
-            </button>
-          </div>
+         
         </header>
 
         {/* Main Routed Children */}
         <main className="p-4 sm:p-8 flex-1 overflow-x-hidden">{children}</main>
       </div>
+
+      {/* Change Password Modal */}
+      <ChangePasswordModal
+        isOpen={isPasswordModalOpen}
+        onClose={() => setIsPasswordModalOpen(false)}
+      />
     </div>
   );
 }

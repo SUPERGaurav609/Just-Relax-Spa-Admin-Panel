@@ -41,6 +41,13 @@ export const authService = {
   isAuthenticated: () => {
     return !!localStorage.getItem("spa_admin_token");
   },
+  changePassword: async (currentPassword, newPassword) => {
+    const res = await api.post("/api/auth/change-password", {
+      currentPassword,
+      newPassword,
+    });
+    return res.data;
+  },
 };
 
 export const enquiryService = {
